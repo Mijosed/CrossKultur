@@ -6,15 +6,32 @@ module.exports = {
     "./pages/**/*.vue",
     "./plugins/**/*.{js,ts}",
     "./app.vue",
-    "./error.vue"
+    "./error.vue",
+    "./assets/css/**/*.css"
   ],
   theme: {
     extend: {
       fontFamily: {
         'inter': ['Inter', 'sans-serif'],
-        'poppins': ['Poppins', 'sans-serif']
+        'display': ['"Space Grotesk"', 'Inter', 'sans-serif']
       },
       colors: {
+        // Fonds sombres du site public
+        'ink': {
+          950: '#07070B',
+          900: '#0D0D14',
+          850: '#12121B',
+          800: '#181823',
+          700: '#222230',
+        },
+        // Couleurs du logo (dégradé bleu → violet), utilisées en accent uniquement
+        'brand': {
+          blue: '#004AAD',
+          'blue-light': '#5B8CFF',
+          violet: '#CB6CE6',
+          'violet-light': '#DDA4F2',
+        },
+        // Palette conservée pour l'admin
         'primary': {
           50: '#faf5ff',
           100: '#f3e8ff',

@@ -1,228 +1,170 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <!-- Hero Section -->
-    <section class="relative h-96 overflow-hidden">
-      <img 
-        src="/all_stars.jpg" 
-        alt="FFI Edition n°1"
-        class="absolute inset-0 w-full h-full object-cover"
-      >
-      <div class="absolute inset-0 bg-black bg-opacity-30"></div>
-      
-      <div class="relative z-10 container mx-auto px-4 h-full flex items-center">
-        <div class="text-white max-w-3xl">
-          <div class="flex items-center mb-4">
-            <button @click="$router.back()" class="mr-4 p-2 rounded-full bg-white bg-opacity-20 hover:bg-white hover:bg-opacity-30 transition-colors">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-              </svg>
-            </button>
-            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Terminé</span>
-          </div>
-          <h1 class="text-5xl font-bold mb-4">FFI Edition n°1 All-Stars</h1>
-          <p class="text-xl opacity-90 mb-6">
-            Match All-Stars réunissant les meilleurs joueurs de la première édition FFI. 
-            Une rencontre exceptionnelle !
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <div class="flex items-center text-white/80">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
-              25 Août 2025
-            </div>
-            <div class="flex items-center text-white/80">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-              Centre sportif Didot, Ile de France
-            </div>
-            <div class="flex items-center text-white/80">
-              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              Après-midi
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div>
+    <EventHero
+      title="FFI Edition n°1 All-Stars"
+      lead="Match All-Stars réunissant les meilleurs joueurs de la première édition FFI. Une rencontre exceptionnelle !"
+      image="/all_stars.jpg"
+      status="past"
+      :meta="[
+        { icon: 'calendar', label: '25 août 2025' },
+        { icon: 'pin', label: 'Centre sportif Didot, Île-de-France' },
+        { icon: 'clock', label: 'Après-midi' }
+      ]"
+    />
 
-    <div class="container mx-auto px-4 py-12">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <!-- Contenu principal -->
-        <div class="lg:col-span-2">
-          <!-- Description -->
-          <section class="bg-white rounded-xl shadow-lg p-8 mb-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">À propos du match All-Stars</h2>
-            <div class="prose prose-lg max-w-none text-gray-600">
-              <p class="mb-4">
-                Suite au succès retentissant de la première édition FFI, nous avons organisé un match 
-                All-Stars exceptionnel réunissant les joueurs les plus talentueux du tournoi. Une 
-                rencontre unique où les meilleures techniques se sont affrontées dans un spectacle pur !
-              </p>
-              <p class="mb-4">
-                Deux équipes d'élite composées des stars de chaque formation ont livré un match 
-                d'anthologie, avec des moments de pure magie footballistique. L'intensité était à 
-                son comble et chaque action était applaudie par un public en délire.
+    <section class="section !pt-12">
+      <div class="container-page grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div class="space-y-8 lg:col-span-2">
+          <section class="panel">
+            <h2 class="heading-2">À propos du match All-Stars</h2>
+            <div class="prose-light mt-6">
+              <p>
+                Suite au succès retentissant de la première édition FFI, nous avons organisé un match
+                All-Stars exceptionnel réunissant les joueurs les plus talentueux du tournoi. Une rencontre
+                unique où les meilleures techniques se sont affrontées dans un spectacle pur !
               </p>
               <p>
-                Ce match a confirmé le niveau exceptionnel de nos participants et a posé les bases 
-                pour les futures éditions. Un moment d'émotion pure qui restera gravé dans nos mémoires !
+                Deux équipes d'élite composées des stars de chaque formation ont livré un match d'anthologie,
+                avec des moments de pure magie footballistique. L'intensité était à son comble et chaque
+                action était applaudie par un public en délire.
+              </p>
+              <p>
+                Ce match a confirmé le niveau exceptionnel de nos participants et a posé les bases pour les
+                futures éditions. Un moment d'émotion pure qui restera gravé dans nos mémoires !
               </p>
             </div>
           </section>
 
-          <!-- Composition des équipes -->
-          <section class="bg-white rounded-xl shadow-lg p-8 mb-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Composition des équipes</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <!-- Équipe Fire -->
-              <div class="bg-gradient-to-br from-red-50 to-orange-50 border border-red-200 rounded-lg p-6">
-                <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center">
-                  Osaka Ronins
-                </h3>
-                <ul class="space-y-2 text-gray-700">
-                  <li><strong>Capitaine :</strong> Endou (Raimon) - Gardien</li>
-                  <li><strong>Défense :</strong> Kazemaru (Raimon), Kabeyama (Raimon)</li>
-                  <li><strong>Milieu :</strong> Kidou (Zeus), Fudou (Chaos)</li>
-                  <li><strong>Attaque :</strong> Gouenji (Raimon), Someoka (Royal Academy)</li>
-                </ul>
-                <div class="mt-4 p-3 bg-red-100 rounded-lg">
-                  <p class="text-sm text-red-800"><strong>Technique signature :</strong> Fire Tornado</p>
-                </div>
-              </div>
-
-              <!-- Équipe Lightning -->
-              <div class="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-6">
-                <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center">
-                  Tokyo Samurais
-                </h3>
-                <ul class="space-y-2 text-gray-700">
-                  <li><strong>Capitaine :</strong> Aphrodi (Zeus) - Ailier</li>
-                  <li><strong>Défense :</strong> Tsunami (Osaka), Tachimukai (Raimon)</li>
-                  <li><strong>Milieu :</strong> Hiroto (Neo Japan), Midorikawa (Gemini Storm)</li>
-                  <li><strong>Attaque :</strong> Ichinose (Unicorn), Domon (Wild)</li>
-                </ul>
-                <div class="mt-4 p-3 bg-blue-100 rounded-lg">
-                  <p class="text-sm text-blue-800"><strong>Technique signature :</strong> Lightning Spear</p>
-                </div>
+          <section class="panel">
+            <h2 class="heading-2">Composition des équipes</h2>
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div v-for="team in teams" :key="team.name" class="rounded-md border border-zinc-200 p-5">
+                <h3 class="font-display text-lg font-semibold text-zinc-950">{{ team.name }}</h3>
+                <dl class="mt-4 space-y-2 text-sm">
+                  <div v-for="line in team.lines" :key="line.role">
+                    <dt class="inline text-zinc-500">{{ line.role }} :</dt>
+                    <dd class="inline text-zinc-700"> {{ line.players }}</dd>
+                  </div>
+                </dl>
+                <p class="mt-4 border-t border-zinc-200 pt-3 text-sm text-zinc-600">
+                  Technique signature : <span class="font-medium text-zinc-950">{{ team.signature }}</span>
+                </p>
               </div>
             </div>
           </section>
 
-          <!-- Résumé du match -->
-          <section class="bg-white rounded-xl shadow-lg p-8 mb-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Résumé du match</h2>
-            <div class="space-y-6">
-              <div class="bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-green-400 p-6 rounded-lg">
-                <h3 class="text-lg font-bold text-gray-800 mb-2">⚽ Résultat final : Ronins 8-7 Samurais</h3>
-                <p class="text-gray-600">Un match spectaculaire qui s'est décidé dans les dernières minutes avec un retournement de situation épique !</p>
-              </div>
-              
+          <section class="panel">
+            <h2 class="heading-2">Résumé du match</h2>
+            <div class="mt-6 rounded-md border border-zinc-200 p-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-brand-blue">Résultat final</p>
+              <p class="mt-1 font-display text-2xl font-semibold text-zinc-950">Ronins 8 – 7 Samurais</p>
+              <p class="mt-2 text-sm text-zinc-600">
+                Un match spectaculaire qui s'est décidé dans les dernières minutes avec un retournement de situation épique !
+              </p>
             </div>
           </section>
 
-          <!-- Temps forts -->
-          <section class="bg-white rounded-xl shadow-lg p-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-6">Temps forts du match</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div class="aspect-square bg-gradient-to-br from-red-400 to-red-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">Fire Tornado<br>d'ouverture</span>
-              </div>
-              <div class="aspect-square bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">God Knows<br>spectaculaire</span>
-              </div>
-              <div class="aspect-square bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">Duel de<br>gardiens</span>
-              </div>
-              <div class="aspect-square bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">Remontada<br>épique</span>
-              </div>
-              <div class="aspect-square bg-gradient-to-br from-yellow-400 to-orange-400 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">But contre<br>son camp</span>
-              </div>
-              <div class="aspect-square bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg flex items-center justify-center">
-                <span class="text-white font-semibold text-center">Célébration<br>finale</span>
-              </div>
-            </div>
+          <section class="panel">
+            <h2 class="heading-2">Temps forts du match</h2>
+            <ol class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+              <li v-for="(moment, index) in moments" :key="moment" class="flex aspect-[4/3] flex-col justify-between rounded-md border border-zinc-200 bg-zinc-50 p-4">
+                <span class="font-display text-sm font-semibold text-zinc-300">0{{ index + 1 }}</span>
+                <span class="font-medium text-zinc-950">{{ moment }}</span>
+              </li>
+            </ol>
           </section>
         </div>
 
-        <!-- Sidebar -->
-        <div class="lg:col-span-1">
-          <!-- Match info -->
-          <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">Informations match</h3>
-            
-            <div class="space-y-4">
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600">Score final</span>
-                <span class="text-2xl font-bold text-green-600">8-7</span>
+        <aside class="space-y-6 lg:col-span-1">
+          <div class="panel">
+            <h3 class="heading-3">Informations match</h3>
+            <dl class="mt-5 divide-y divide-zinc-200 text-sm">
+              <div class="flex items-center justify-between py-3 first:pt-0">
+                <dt class="text-zinc-600">Score final</dt>
+                <dd class="font-display text-lg font-semibold text-zinc-950">8 – 7</dd>
               </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600">Spectateurs</span>
-                <span class="text-xl font-semibold">100</span>
+              <div class="flex items-center justify-between py-3">
+                <dt class="text-zinc-600">Spectateurs</dt>
+                <dd class="font-display text-lg font-semibold text-zinc-950">100</dd>
               </div>
-              <div class="flex justify-between items-center">
-                <span class="text-gray-600">Note du public</span>
-                <span class="text-xl font-semibold">⭐ 5.0</span>
+              <div class="flex items-center justify-between py-3 last:pb-0">
+                <dt class="text-zinc-600">Note du public</dt>
+                <dd class="font-display text-lg font-semibold text-zinc-950">5.0 / 5</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          <!-- MVP -->
-          <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
-            <h3 class="text-xl font-bold text-gray-800 mb-4">🏆 Joueur du match</h3>
-            <div class="text-center">
-              <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                <span class="text-white font-bold text-xl">G</span>
+          <div class="panel">
+            <h3 class="heading-3">Joueur du match</h3>
+            <div class="mt-5 flex items-center gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-blue to-brand-violet p-px">
+                <span class="flex h-full w-full items-center justify-center rounded-full bg-white font-display font-semibold text-zinc-950">R</span>
               </div>
-              <h4 class="font-bold text-gray-800">RBH</h4>
-              <p class="text-sm text-gray-600 mb-2">Osaka Ronins - Gardien de but</p>
-              <p class="text-xs text-gray-500">Muraille impénétrable, a empêché plusieurs tirs au but</p>
+              <div>
+                <p class="font-medium text-zinc-950">RBH</p>
+                <p class="text-sm text-zinc-600">Osaka Ronins · Gardien de but</p>
+              </div>
             </div>
+            <p class="mt-4 text-sm text-zinc-600">Muraille impénétrable, a empêché plusieurs tirs au but.</p>
           </div>
 
-          <!-- Prochains événements -->
-          <div class="bg-white rounded-xl shadow-lg p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-4">Prochains événements</h3>
-            <div class="space-y-4">
-              <div class="border border-gray-200 rounded-lg p-4">
-                <h4 class="font-semibold text-gray-800 mb-1">FFI Edition n°2</h4>
-                <p class="text-sm text-gray-600 mb-2">Encore plus d'équipes et de techniques !</p>
-                <span class="text-xs text-purple-600 font-medium">15 Décembre 2025</span>
-              </div>
-              <div class="border border-gray-200 rounded-lg p-4">
-                <h4 class="font-semibold text-gray-800 mb-1">Winter Cup</h4>
-                <p class="text-sm text-gray-600 mb-2">Tournoi de basket inspiré de Kuroko no Basket</p>
-                <span class="text-xs text-purple-600 font-medium">20 Janvier 2026</span>
-              </div>
+          <div class="panel">
+            <h3 class="heading-3">Prochain événement</h3>
+            <div class="mt-5 space-y-3">
+              <NuxtLink v-for="next in nextEvents" :key="next.to" :to="next.to" class="block rounded-md border border-zinc-200 p-4 transition-colors hover:border-zinc-400">
+                <p class="text-xs font-medium uppercase tracking-[0.12em] text-brand-blue">{{ next.date }}</p>
+                <h4 class="mt-1 font-medium text-zinc-950">{{ next.title }}</h4>
+                <p class="mt-0.5 text-sm text-zinc-600">{{ next.text }}</p>
+              </NuxtLink>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
-    </div>
+    </section>
   </div>
 </template>
 
 <script setup>
-// Métadonnées de la page
+const teams = [
+  {
+    name: 'Osaka Ronins',
+    lines: [
+      { role: 'Capitaine', players: 'Endou (Raimon) - Gardien' },
+      { role: 'Défense', players: 'Kazemaru (Raimon), Kabeyama (Raimon)' },
+      { role: 'Milieu', players: 'Kidou (Zeus), Fudou (Chaos)' },
+      { role: 'Attaque', players: 'Gouenji (Raimon), Someoka (Royal Academy)' }
+    ],
+    signature: 'Fire Tornado'
+  },
+  {
+    name: 'Tokyo Samurais',
+    lines: [
+      { role: 'Capitaine', players: 'Aphrodi (Zeus) - Ailier' },
+      { role: 'Défense', players: 'Tsunami (Osaka), Tachimukai (Raimon)' },
+      { role: 'Milieu', players: 'Hiroto (Neo Japan), Midorikawa (Gemini Storm)' },
+      { role: 'Attaque', players: 'Ichinose (Unicorn), Domon (Wild)' }
+    ],
+    signature: 'Lightning Spear'
+  }
+]
+
+const moments = [
+  "Fire Tornado d'ouverture",
+  'God Knows spectaculaire',
+  'Duel de gardiens',
+  'Remontada épique',
+  'But contre son camp',
+  'Célébration finale'
+]
+
+const nextEvents = [
+  { to: '/evenements/winter-cup-2027', title: 'Winter Cup 2027', text: 'Tournoi de basket inspiré de Kuroko no Basket', date: '30 janvier 2027' }
+]
+
 useSeoMeta({
-  title: 'FFI Edition n°1 All-Stars - Cross Kultur ',
-  ogTitle: 'FFI Edition n°1 All-Stars - Cross Kultur ',
-  description: 'Revivez le match All-Stars épique de la première édition FFI. Les meilleurs joueurs s\'affrontent dans un spectacle inoubliable !',
-  ogDescription: 'Revivez le match All-Stars épique de la première édition FFI. Les meilleurs joueurs s\'affrontent dans un spectacle inoubliable !',
+  title: 'FFI Edition n°1 All-Stars - Cross Kultur',
+  ogTitle: 'FFI Edition n°1 All-Stars - Cross Kultur',
+  description: "Revivez le match All-Stars épique de la première édition FFI. Les meilleurs joueurs s'affrontent dans un spectacle inoubliable !",
+  ogDescription: "Revivez le match All-Stars épique de la première édition FFI. Les meilleurs joueurs s'affrontent dans un spectacle inoubliable !",
 })
 </script>
-
-<style scoped>
-.prose {
-  line-height: 1.7;
-}
-
-.prose p {
-  margin-bottom: 1rem;
-}
-</style>

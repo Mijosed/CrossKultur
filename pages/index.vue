@@ -2,130 +2,149 @@
   <div>
     <!-- Popup Winter Cup -->
     <Transition name="popup" appear>
-      <div v-if="showWinterCupBanner" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center relative popup-content">
-        <!-- Bouton de fermeture -->
-        <button 
-          @click="closeBanner"
-          class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-          aria-label="Fermer le popup"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-        
-        <!-- Image Winter Cup -->
-        <div class="w-20 h-20 mx-auto mb-4 rounded-xl overflow-hidden shadow-lg">
-          <img 
-            src="/winter_logo.png" 
-            alt="Winter Cup"
-            class="w-full h-full object-cover"
+      <div
+        v-if="showWinterCupBanner"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-sm"
+        @click.self="closeBanner"
+      >
+        <div class="card relative w-full max-w-md overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+          <button
+            type="button"
+            class="absolute right-3 top-3 z-10 rounded-md bg-white/80 p-1.5 text-zinc-700 hover:text-zinc-950"
+            aria-label="Fermer le popup"
+            @click="closeBanner"
           >
-        </div>
-        
-        <!-- Contenu -->
-        <h3 class="text-2xl font-bold text-gray-800 mb-2">Winter Cup 2025</h3>
-        <div class="bg-purple-50 rounded-lg p-3 mb-6">
-          <p class="text-purple-800 font-semibold">📅 2 Novembre 2025</p>
-          <p class="text-purple-600 text-sm">Le Prisme, Île-de-France</p>
-        </div>
-        
-        <!-- Boutons -->
-        <div class="flex gap-3">
-          <button 
-            @click="closeBanner" 
-            class="flex-1 border border-gray-300 text-gray-700 py-2.5 rounded-lg hover:bg-gray-50 font-medium transition-colors"
-          >
-            Plus tard
+            <UiIcon name="close" />
           </button>
-          <NuxtLink 
-            to="/evenements/winter-cup" 
-            class="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 text-white py-2.5 rounded-lg hover:from-purple-700 hover:to-blue-700 font-medium transition-all transform hover:scale-105"
-          >
-            Découvrir
-          </NuxtLink>
+
+          <img src="/winter_cup.png" alt="" class="aspect-[16/9] w-full object-cover">
+
+          <div class="p-6">
+            <p class="eyebrow mb-2">Prochain événement</p>
+            <h3 id="popup-title" class="heading-2">{{ winterCup.title }}</h3>
+            <p class="mt-3 flex items-center gap-2 text-sm text-zinc-700">
+              <UiIcon name="calendar" size="sm" class="text-brand-blue" />
+              {{ winterCup.dateLabel }}
+              <span class="text-zinc-300">·</span>
+              {{ winterCup.location }}
+            </p>
+
+            <div class="mt-6 flex gap-3">
+              <button type="button" class="btn-secondary flex-1" @click="closeBanner">Plus tard</button>
+              <NuxtLink to="/evenements/winter-cup-2027" class="btn-primary flex-1" @click="closeBanner">Découvrir</NuxtLink>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
     </Transition>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-r from-[#004AAD] to-[#CB6CE6] min-h-screen flex items-center">
-      <div class="absolute inset-0 bg-black bg-opacity-20"></div>
-      <div class="relative container mx-auto px-4 text-center text-white">
-        <h1 class="text-5xl md:text-7xl font-bold mb-6">
-          Bienvenue chez <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-[#CB6CE6]">Cross Kultur</span>
+    <!-- Hero -->
+    <section class="relative isolate overflow-hidden border-b border-zinc-200">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-blue/10 blur-[120px]"></div>
+        <div class="absolute -right-40 top-20 h-[28rem] w-[28rem] rounded-full bg-brand-violet/10 blur-[120px]"></div>
+      </div>
+
+      <div class="container-page py-24 sm:py-32 lg:py-40">
+        <p class="eyebrow mb-6">Association pop culture · Île-de-France</p>
+        <h1 class="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-zinc-950 sm:text-6xl lg:text-7xl">
+          La pop culture,<br>
+          <span class="text-gradient">transposée dans la réalité.</span>
         </h1>
-        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-          L'association qui transforme l'univers de la pop culture en expériences réelles inoubliables.
+        <p class="lead mt-6 max-w-xl">
+          Cross Kultur transforme l'univers de la pop culture en expériences réelles : tournois,
+          compétitions et événements inspirés des mangas que vous aimez.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <NuxtLink to="/evenements" class="bg-white text-purple-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <NuxtLink to="/evenements" class="btn-solid">
             Découvrir nos événements
+            <UiIcon name="arrow-right" size="sm" />
           </NuxtLink>
-          <NuxtLink to="/contact" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-purple-600 transition-colors">
-            Rejoindre l'aventure
-          </NuxtLink>
+          <NuxtLink to="/contact" class="btn-secondary">Rejoindre l'aventure</NuxtLink>
         </div>
       </div>
     </section>
 
-    <!-- À propos -->
-    <section class="py-20 bg-white">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-bold text-gray-800 mb-6">Qui sommes-nous ?</h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Cross Kultur est une association passionnée qui donne vie à la pop culture à travers des événements immersifs et créatifs.
+    <!-- Événement à la une -->
+    <section class="section">
+      <div class="container-page">
+        <div class="card grid overflow-hidden lg:grid-cols-2">
+          <div class="relative aspect-[16/10] lg:aspect-auto">
+            <img src="/winter_cup.png" alt="Winter Cup" class="absolute inset-0 h-full w-full object-cover">
+          </div>
+          <div class="flex flex-col justify-center p-8 sm:p-12">
+            <p class="eyebrow mb-4">À la une</p>
+            <h2 class="font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">{{ winterCup.title }}</h2>
+            <p class="lead mt-4">
+              Tournoi de basket-ball inspiré de Kuroko no Basket et Slam Dunk. Des matchs intenses
+              et une ambiance de compétition authentique.
+            </p>
+
+            <dl class="mt-8 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-6 text-sm sm:grid-cols-3">
+              <div>
+                <dt class="text-zinc-500">Date</dt>
+                <dd class="mt-1 font-medium text-zinc-950">{{ winterCup.dateShort }}</dd>
+              </div>
+              <div>
+                <dt class="text-zinc-500">Lieu</dt>
+                <dd class="mt-1 font-medium text-zinc-950">{{ winterCup.location }}</dd>
+              </div>
+              <div>
+                <dt class="text-zinc-500">Horaires</dt>
+                <dd class="mt-1 font-medium text-zinc-950">14h – 19h</dd>
+              </div>
+            </dl>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <NuxtLink to="/evenements/winter-cup-2027" class="btn-primary">Participer</NuxtLink>
+              <NuxtLink to="/billetterie/winter-cup-2027" class="btn-secondary">
+                <UiIcon name="ticket" size="sm" />
+                Billetterie
+              </NuxtLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qui sommes-nous -->
+    <section class="section border-y border-zinc-200 bg-zinc-50">
+      <div class="container-page">
+        <div class="max-w-2xl">
+          <p class="eyebrow mb-4">Qui sommes-nous</p>
+          <h2 class="heading-2">Une association qui donne vie à la pop culture.</h2>
+          <p class="lead mt-4">
+            Cross Kultur est une association passionnée qui donne vie à la pop culture à travers des
+            événements immersifs et créatifs.
           </p>
         </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="text-center">
-            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Événements Immersifs</h3>
-            <p class="text-gray-600">Des expériences uniques qui transportent les participants dans leurs univers préférés.</p>
-          </div>
-          
-          <div class="text-center">
-            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Communauté</h3>
-            <p class="text-gray-600">Une communauté bienveillante de passionnés qui partagent leur amour des mangas.</p>
-          </div>
-          
-          <div class="text-center">
-            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-            </div>
-            <h3 class="text-xl font-semibold text-gray-800 mb-3">Innovation</h3>
-            <p class="text-gray-600">Des concepts créatifs et novateurs pour repenser l'expérience pop culture dans la réalité.</p>
+
+        <div class="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-zinc-200 bg-zinc-200 md:grid-cols-3">
+          <div v-for="(pillar, index) in pillars" :key="pillar.title" class="bg-white p-8">
+            <span class="font-display text-sm font-semibold text-brand-blue">0{{ index + 1 }}</span>
+            <h3 class="heading-3 mt-6">{{ pillar.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-600">{{ pillar.text }}</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Prochains événements -->
-    <section class="py-20 bg-gray-50">
-      <div class="container mx-auto px-4">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-bold text-gray-800 mb-6">Prochains événements</h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Découvrez nos prochaines aventures basées sur la pop culture en préparation
-          </p>
+    <section class="section">
+      <div class="container-page">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow mb-4">Agenda</p>
+            <h2 class="heading-2">Prochains événements</h2>
+            <p class="lead mt-3">Nos prochaines aventures basées sur la pop culture, en préparation.</p>
+          </div>
+          <NuxtLink to="/evenements" class="link-arrow shrink-0">
+            Voir tous les événements
+            <UiIcon name="arrow-right" size="sm" />
+          </NuxtLink>
         </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <EventCard
             v-for="event in upcomingEvents"
             :key="event.id"
@@ -135,17 +154,11 @@
             :image-url="event.imageUrl"
             :status="event.status"
             :date="event.date"
-            :participants="event.maxParticipants"
+            :location="event.location"
             :tags="event.tags"
             :action-text="getActionText(event.status)"
             @click="$router.push(`/evenements/${event.slug}`)"
           />
-        </div>
-        
-        <div class="text-center mt-12">
-          <NuxtLink to="/evenements" class="bg-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
-            Voir tous les événements
-          </NuxtLink>
         </div>
       </div>
     </section>
@@ -156,44 +169,54 @@
 import { ref, computed, onMounted } from 'vue'
 import { events } from '~/data/events.js'
 
+// Événement mis en avant
+const winterCup = {
+  title: 'Winter Cup 2027',
+  dateLabel: 'Samedi 30 janvier 2027',
+  dateShort: '30 janvier 2027',
+  location: 'Le Prisme'
+}
+
+const pillars = [
+  {
+    title: 'Événements immersifs',
+    text: 'Des expériences uniques qui transportent les participants dans leurs univers préférés.'
+  },
+  {
+    title: 'Communauté',
+    text: 'Une communauté bienveillante de passionnés qui partagent leur amour des mangas.'
+  },
+  {
+    title: 'Innovation',
+    text: "Des concepts créatifs et novateurs pour repenser l'expérience pop culture dans la réalité."
+  }
+]
+
 // État du popup Winter Cup
 const showWinterCupBanner = ref(false)
 
-// Fonction pour fermer le popup
 const closeBanner = () => {
   showWinterCupBanner.value = false
 }
 
-// Afficher le popup après un délai (seulement si arrivée de l'extérieur)
+// Afficher le popup une fois par session, après un court délai
 onMounted(() => {
-  // Vérifier si l'utilisateur vient d'une navigation interne
-  const isInternalNavigation = document.referrer && 
-    (document.referrer.includes(window.location.hostname) || 
-     document.referrer.includes('localhost'))
-  
-  // Vérifier si le popup a déjà été affiché dans cette session
-  const popupShownThisSession = sessionStorage.getItem('winterCupPopupShown')
-  
-  // Afficher seulement si :
-  // 1. Pas de navigation interne OU première visite de la session
-  // 2. ET popup pas encore affiché dans cette session
-  if ((!isInternalNavigation || !popupShownThisSession) && !popupShownThisSession) {
+  const popupShownThisSession = sessionStorage.getItem('winterCup2027PopupShown')
+  if (!popupShownThisSession) {
     setTimeout(() => {
       showWinterCupBanner.value = true
-      // Marquer comme affiché pour cette session
-      sessionStorage.setItem('winterCupPopupShown', 'true')
-    }, 2000) // Affiche après 2 secondes
+      sessionStorage.setItem('winterCup2027PopupShown', 'true')
+    }, 2000)
   }
 })
 
-// Récupérer les 3 prochains événements à venir
+// Les 3 prochains événements à venir
 const upcomingEvents = computed(() => {
   return events
     .filter(event => event.status === 'upcoming')
     .slice(0, 3)
 })
 
-// Fonction pour obtenir le texte d'action selon le statut
 const getActionText = (status) => {
   switch (status) {
     case 'upcoming': return 'En savoir plus'
@@ -203,69 +226,22 @@ const getActionText = (status) => {
   }
 }
 
-// Métadonnées de la page
 useSeoMeta({
-  title: 'Cross Kultur  - Association Pop Culture & Événements',
-  ogTitle: 'Cross Kultur  - Association Pop Culture & Événements',
-  description: 'Cross Kultur  organise des événements inspirés de l\'univers de la pop culture, transposés dans la réalité.',
-  ogDescription: 'Cross Kultur  organise des événements inspirés de situations et univers présents dans la pop culture, transposés dans la réalité.',
+  title: 'Cross Kultur - Association Pop Culture & Événements',
+  ogTitle: 'Cross Kultur - Association Pop Culture & Événements',
+  description: "Cross Kultur organise des événements inspirés de l'univers de la pop culture, transposés dans la réalité.",
+  ogDescription: 'Cross Kultur organise des événements inspirés de situations et univers présents dans la pop culture, transposés dans la réalité.',
 })
 </script>
 
 <style scoped>
-/* Animations personnalisées */
-.fade-in {
-  animation: fadeIn 0.6s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Animation du popup */
-.popup-enter-active {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+.popup-enter-active,
 .popup-leave-active {
-  transition: all 0.3s ease-in-out;
+  transition: opacity 0.25s ease;
 }
 
-.popup-enter-from {
-  opacity: 0;
-  transform: scale(0.7);
-}
-
+.popup-enter-from,
 .popup-leave-to {
   opacity: 0;
-  transform: scale(0.95);
-}
-
-.popup-content {
-  animation: popupContent 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes popupContent {
-  0% {
-    opacity: 0;
-    transform: scale(0.8) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Effet de survol pour les cartes */
-.hover\:shadow-xl:hover {
-  transform: translateY(-4px);
-  transition: all 0.3s ease;
 }
 </style>

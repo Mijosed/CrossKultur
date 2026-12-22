@@ -74,8 +74,8 @@ model WinterCupRegistration {
   id                String   @id @default(cuid())
   
   // Type de participant
-  type              String   // "creator" ou "subscriber"
-  eventSlug         String   // "winter-cup"
+  type              String   // "participant" (2027), "creator" ou "subscriber" (2025)
+  eventSlug         String   // "winter-cup" (2025), "winter-cup-2027"
   
   // Informations communes
   username          String

@@ -64,14 +64,14 @@ export default defineEventHandler(async (event) => {
 
     // Préparer les emails
     const isCreator = type === 'creator'
-    const participantTypeText = isCreator ? 'Créateur de contenu' : 'Abonné'
+    const participantTypeText = type === 'participant' ? 'Participant' : isCreator ? 'Créateur de contenu' : 'Abonné'
     
     // Email de confirmation au participant
     const confirmationEmailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <div style="text-align: center; margin-bottom: 30px;">
           <h1 style="color: #7C3AED; margin: 0;">CrossKultur</h1>
-          <p style="color: #666; margin: 5px 0 0 0;">Winter Cup 2025</p>
+          <p style="color: #666; margin: 5px 0 0 0;">Winter Cup 2027</p>
         </div>
         
         <div style="background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px;">
@@ -100,10 +100,10 @@ export default defineEventHandler(async (event) => {
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Profil :</strong></td>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${socialHandle}</td>
             </tr>
-            ${!isCreator && participationMode ? `
+            ${type === 'subscriber' && participationMode ? `
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Mode de participation :</strong></td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${participationMode === 'drive' ? 'Google Drive' : 'TikTok avec #wintercup2025'}</td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${participationMode === 'drive' ? 'Google Drive' : 'TikTok avec #wintercup2027'}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Lien :</strong></td>
@@ -118,7 +118,7 @@ export default defineEventHandler(async (event) => {
           <ul style="margin: 0; padding-left: 20px; color: #666;">
             <li>Nous examinerons votre inscription sous 72 heures</li>
             <li>Vous recevrez un email de validation avec tous les détails</li>
-            <li>Date de l'événement : 2 Novembre 2025</li>
+            <li>Date de l'événement : Samedi 30 Janvier 2027</li>
             <li>Lieu : Le Prisme</li>
           </ul>
         </div>
@@ -159,10 +159,10 @@ export default defineEventHandler(async (event) => {
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Profil :</strong></td>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${socialHandle}</td>
             </tr>
-            ${!isCreator && participationMode ? `
+            ${type === 'subscriber' && participationMode ? `
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Mode de participation :</strong></td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${participationMode === 'drive' ? 'Google Drive' : 'TikTok avec #wintercup2025'}</td>
+              <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${participationMode === 'drive' ? 'Google Drive' : 'TikTok avec #wintercup2027'}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; border-bottom: 1px solid #eee;"><strong>Lien :</strong></td>
