@@ -88,7 +88,7 @@
             <h3 class="heading-3">Prochain événement</h3>
             <NuxtLink to="/evenements/winter-cup-2027" class="mt-5 block rounded-md border border-zinc-200 p-4 transition-colors hover:border-zinc-400">
               <p class="text-xs font-medium uppercase tracking-[0.12em] text-brand-blue">30 janvier 2027</p>
-              <h4 class="mt-1 font-medium text-zinc-950">Winter Cup 2027</h4>
+              <h4 class="mt-1 font-medium text-zinc-950">Winter Cup IRL</h4>
               <p class="mt-0.5 text-sm text-zinc-600">Tournoi de basket inspiré de Kuroko no Basket</p>
             </NuxtLink>
           </div>

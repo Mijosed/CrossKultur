@@ -146,7 +146,7 @@ const testimonials = [
 ]
 
 const nextEvents = [
-  { to: '/evenements/winter-cup-2027', title: 'Winter Cup 2027', text: 'Tournoi de basket inspiré de Kuroko no Basket', date: '30 janvier 2027' }
+  { to: '/evenements/winter-cup-2027', title: 'Winter Cup IRL', text: 'Tournoi de basket inspiré de Kuroko no Basket', date: '30 janvier 2027' }
 ]
 
 useSeoMeta({

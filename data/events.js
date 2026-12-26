@@ -78,7 +78,7 @@ export const events = [
   },
   {
     id: 6,
-    title: "Winter Cup 2027",
+    title: "Winter Cup IRL",
     slug: "winter-cup-2027",
     description: "Nouvelle édition du tournoi de basket inspiré des plus grands mangas de ce genre.",
     shortDescription: "Le tournoi de basket-ball inspiré de Kuroko no Basket revient pour une nouvelle édition.",

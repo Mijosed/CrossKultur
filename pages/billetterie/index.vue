@@ -32,7 +32,7 @@
               <ul class="mb-6 mt-5 space-y-2 text-sm text-zinc-600">
                 <li class="flex items-center gap-2">
                   <UiIcon name="calendar" size="sm" class="text-zinc-500" />
-                  {{ formatDate(event.date) }}
+                  {{ formatDate(event.date, event.timeLabel) }}
                 </li>
                 <li v-if="event.location" class="flex items-center gap-2">
                   <UiIcon name="pin" size="sm" class="text-zinc-500" />
@@ -46,7 +46,8 @@
 
               <div class="mt-auto flex items-center justify-between border-t border-zinc-200 pt-5">
                 <p class="font-display text-2xl font-semibold text-zinc-950">
-                  {{ event.price === 0 ? 'Gratuit' : `5€` }}
+                  <span v-if="event.oldPrice" class="mr-1.5 text-base font-normal text-zinc-400 line-through">{{ event.oldPrice }}€</span>
+                  {{ event.price === 0 ? 'Gratuit' : `${event.price}€` }}
                 </p>
                 <button
                   type="button"
@@ -80,13 +81,15 @@ const STATIC_EVENTS = [
   {
     id: 'winter-cup-2027',
     slug: 'winter-cup-2027',
-    title: 'Winter Cup 2027',
+    title: 'Winter Cup IRL',
     description: 'Tournoi de basket-ball inspiré de mangas tels que Kuroko no Basket et Slam Dunk.',
-    date: '2027-01-30T13:00:00.000Z',
+    date: '2027-01-30T12:00:00.000Z',
+    timeLabel: '12h',
     location: 'Le Prisme',
     imageUrl: '/winter_cup.png',
     status: 'upcoming',
-    price: 5,
+    price: 10,
+    oldPrice: 15,
     availableTickets: 100
   }
 ]
@@ -117,14 +120,14 @@ const loadEvents = async () => {
   }
 }
 
-const formatDate = (dateString) => {
+const formatDate = (dateString, timeLabel = '14h') => {
   const formattedDate = new Date(dateString).toLocaleDateString('fr-FR', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric'
   })
-  return `${formattedDate} à 14h`
+  return `${formattedDate} à ${timeLabel}`
 }
 
 const getStatusDot = (status, availableTickets) => {

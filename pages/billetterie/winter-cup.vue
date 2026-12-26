@@ -21,7 +21,7 @@
             La Winter Cup 2025 s'est déroulée le 2 novembre 2025. Merci à tous les spectateurs !
           </p>
           <NuxtLink to="/billetterie/winter-cup-2027" class="btn-primary mt-6">
-            Billetterie Winter Cup 2027
+            Billetterie Winter Cup IRL
             <UiIcon name="arrow-right" size="sm" />
           </NuxtLink>
         </div>
@@ -33,6 +33,6 @@
 <script setup>
 useSeoMeta({
   title: 'Winter Cup 2025 - Billetterie Cross Kultur',
-  description: 'La billetterie de la Winter Cup 2025 est fermée. Découvrez la Winter Cup 2027.'
+  description: 'La billetterie de la Winter Cup 2025 est fermée. Découvrez la Winter Cup IRL.'
 })
 </script>

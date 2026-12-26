@@ -91,7 +91,7 @@
               </div>
               <div>
                 <dt class="text-zinc-500">Horaires</dt>
-                <dd class="mt-1 font-medium text-zinc-950">14h – 19h</dd>
+                <dd class="mt-1 font-medium text-zinc-950">12h – 19h30</dd>
               </div>
             </dl>
 
@@ -171,7 +171,7 @@ import { events } from '~/data/events.js'
 
 // Événement mis en avant
 const winterCup = {
-  title: 'Winter Cup 2027',
+  title: 'Winter Cup IRL',
   dateLabel: 'Samedi 30 janvier 2027',
   dateShort: '30 janvier 2027',
   location: 'Le Prisme'

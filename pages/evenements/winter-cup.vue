@@ -13,7 +13,7 @@
     >
       <template #actions>
         <NuxtLink to="/evenements/winter-cup-2027" class="btn-primary">
-          Découvrir la Winter Cup 2027
+          Découvrir la Winter Cup IRL
           <UiIcon name="arrow-right" size="sm" />
         </NuxtLink>
       </template>
@@ -73,7 +73,7 @@
             <h3 class="heading-3">Prochaine édition</h3>
             <NuxtLink to="/evenements/winter-cup-2027" class="mt-5 block rounded-md border border-zinc-200 p-4 transition-colors hover:border-zinc-400">
               <p class="text-xs font-medium uppercase tracking-[0.12em] text-brand-blue">30 janvier 2027</p>
-              <h4 class="mt-1 font-medium text-zinc-950">Winter Cup 2027</h4>
+              <h4 class="mt-1 font-medium text-zinc-950">Winter Cup IRL</h4>
               <p class="mt-0.5 text-sm text-zinc-600">Le tournoi revient pour une nouvelle édition.</p>
             </NuxtLink>
           </div>

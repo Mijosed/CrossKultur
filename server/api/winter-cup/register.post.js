@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <div style="text-align: center; margin-bottom: 30px;">
           <h1 style="color: #7C3AED; margin: 0;">CrossKultur</h1>
-          <p style="color: #666; margin: 5px 0 0 0;">Winter Cup 2027</p>
+          <p style="color: #666; margin: 5px 0 0 0;">Winter Cup IRL</p>
         </div>
         
         <div style="background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px;">
@@ -118,7 +118,7 @@ export default defineEventHandler(async (event) => {
           <ul style="margin: 0; padding-left: 20px; color: #666;">
             <li>Nous examinerons votre inscription sous 72 heures</li>
             <li>Vous recevrez un email de validation avec tous les détails</li>
-            <li>Date de l'événement : Samedi 30 Janvier 2027</li>
+            <li>Date de l'événement : Samedi 30 Janvier 2027 (ouverture des portes à 12h, début à 13h)</li>
             <li>Lieu : Le Prisme</li>
           </ul>
         </div>
